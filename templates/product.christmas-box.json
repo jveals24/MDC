@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "collapsible_tab_w8M3jQ": {
+          "type": "collapsible_tab",
+          "name": "Collapsible row - Pickup-Shipping",
+          "settings": {
+            "heading": "Pickup + Shipping",
+            "icon": "none",
+            "content": "<p><strong>Local pickup:</strong> Choose an available pickup date and time at checkout.</p><p><strong>Shipping:</strong> Orders ship on Tuesdays. Order by Sunday for the upcoming Tuesday shipping day.</p><p>Cookies are individually heat-sealed for shipping and carefully packaged to help maintain freshness in transit.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_DMwmdk": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Storage + Enjoying Your Cookie",
+            "icon": "none",
+            "content": "<p><strong>For the best experience, enjoy within 5 days.</strong> Keeping it longer? Freeze your cookie for later.</p><p>When you're ready for that soft, bakery-style bite again, thaw your cookie and warm it in the microwave for <strong>about 20 seconds</strong>.</p><p><strong>Pro tip:</strong> That little bit of warmth brings the soft center and melty goodness right back.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_hxwcCN": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients + Allergens",
+            "icon": "none",
+            "content": "<p><strong>Allergen Information: </strong>Our cookies are baked in a kitchen that uses wheat, eggs, milk, soy, and nuts. While some flavors do not contain nuts as an ingredient, cross-contact may occur.</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "card_note": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"product-form__input card-note\">\n  <div class=\"field\">\n    <textarea class=\"text-area field__input\" id=\"CardNote-{{ section.id }}\" name=\"properties[Note for the card]\" form=\"product-form-{{ section.id }}\" maxlength=\"150\" rows=\"3\" placeholder=\"Note for the card (optional)\" style=\"min-height: 9rem;\"></textarea>\n    <label class=\"form__label field__label\" for=\"CardNote-{{ section.id }}\">Note for the card (optional)</label>\n  </div>\n  <p class=\"caption-large\" style=\"margin: 0.8rem 0 0; color: rgba(var(--color-foreground), 0.75);\">Like \"Merry Christmas, Grandma! Love, Ava\". Up to 150 characters. Buying for more than one person? Add each box with its own note.</p>\n</div>\n"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "description",
+        "variant_picker",
+        "quantity_selector",
+        "card_note",
+        "buy_buttons",
+        "collapsible_tab_w8M3jQ",
+        "collapsible_tab_DMwmdk",
+        "collapsible_tab_hxwcCN",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "178340271651258778": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "disclosures",
+    "related-products",
+    "178340271651258778"
+  ]
+}
