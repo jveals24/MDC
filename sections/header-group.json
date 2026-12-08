@@ -18,7 +18,8 @@
           "type": "announcement",
           "settings": {
             "text": "Christmas cookie boxes: order by Fri, Dec 18 for pickup Mon, Dec 21",
-            "link": "shopify://products/christmas-cookie-box"
+            "link": "shopify://products/christmas-cookie-box",
+            "hide_after": "2026-12-19 00:00 -0500"
           }
         }
       },
