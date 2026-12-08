@@ -17,8 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Come see us Sat, Dec 5 at the Mt. Lebanon Winter Market, 12 to 5 PM",
-            "link": "shopify://pages/find-us"
+            "text": "Christmas cookie boxes: order by Fri, Dec 18 for pickup Mon, Dec 21",
+            "link": "shopify://products/christmas-cookie-box"
           }
         }
       },

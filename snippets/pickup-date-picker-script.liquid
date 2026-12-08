@@ -9,43 +9,82 @@
     const blackoutDates = [
       '2026-11-26', // Thanksgiving
       '2026-11-27', // Black Friday
+      '2026-12-24', // Christmas Eve (away)
       '2026-12-25', // Christmas
+      '2026-12-26', // Away for Christmas
     ];
 
     const now = new Date();
-    // 24-hour advance notice requirement
-    const minAvailableTime = new Date(now.getTime() + (24 * 60 * 60 * 1000));
-    const validDays = [4, 5, 6]; // 4 = Thu, 5 = Fri, 6 = Sat
-    let optionsAdded = 0;
-    let checkDate = new Date(minAvailableTime);
+    let matchedSaved = false;
 
-    for (let i = 0; i < 21 && optionsAdded < 4; i++) {
-      const dayOfWeek = checkDate.getDay();
-      const year = checkDate.getFullYear();
-      const month = String(checkDate.getMonth() + 1).padStart(2, '0');
-      const day = String(checkDate.getDate()).padStart(2, '0');
-      const dateKey = `${year}-${month}-${day}`;
-
-      if (validDays.includes(dayOfWeek) && !blackoutDates.includes(dateKey)) {
-        const dateString = checkDate.toLocaleDateString('en-US', {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric'
-        });
-
-        const optValue = `${dateString} (4-6 PM)`;
-        const opt = document.createElement('option');
-        opt.value = optValue;
-        opt.textContent = `${dateString} (4:00 PM – 6:00 PM)`;
-
-        if (savedValue && savedValue === optValue) {
-          opt.selected = true;
+    // Christmas Cookie Box in the cart: one special pickup day, offered through Fri, Dec 18
+    const christmasCutoff = new Date('2026-12-19T05:00:00Z');
+    if (select.dataset.christmas === 'true') {
+      if (now < christmasCutoff) {
+        const xmasValue = 'Mon, Dec 21 (3-7 PM)';
+        const xmasOpt = document.createElement('option');
+        xmasOpt.value = xmasValue;
+        xmasOpt.textContent = 'Mon, Dec 21 (3:00 PM – 7:00 PM)';
+        if (savedValue === xmasValue) {
+          xmasOpt.selected = true;
+          matchedSaved = true;
         }
-
-        select.appendChild(opt);
-        optionsAdded++;
+        select.appendChild(xmasOpt);
       }
-      checkDate.setDate(checkDate.getDate() + 1);
+    } else {
+      // 24-hour advance notice requirement
+      const minAvailableTime = new Date(now.getTime() + (24 * 60 * 60 * 1000));
+      const validDays = [4, 5, 6]; // 4 = Thu, 5 = Fri, 6 = Sat
+      let optionsAdded = 0;
+      let checkDate = new Date(minAvailableTime);
+
+      for (let i = 0; i < 21 && optionsAdded < 4; i++) {
+        const dayOfWeek = checkDate.getDay();
+        const year = checkDate.getFullYear();
+        const month = String(checkDate.getMonth() + 1).padStart(2, '0');
+        const day = String(checkDate.getDate()).padStart(2, '0');
+        const dateKey = `${year}-${month}-${day}`;
+
+        if (validDays.includes(dayOfWeek) && !blackoutDates.includes(dateKey)) {
+          const dateString = checkDate.toLocaleDateString('en-US', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric'
+          });
+
+          const optValue = `${dateString} (4-6 PM)`;
+          const opt = document.createElement('option');
+          opt.value = optValue;
+          opt.textContent = `${dateString} (4:00 PM – 6:00 PM)`;
+
+          if (savedValue && savedValue === optValue) {
+            opt.selected = true;
+            matchedSaved = true;
+          }
+
+          select.appendChild(opt);
+          optionsAdded++;
+        }
+        checkDate.setDate(checkDate.getDate() + 1);
+      }
+    }
+
+    // A saved day that is no longer offered (cart changed or day passed) is cleared from the cart
+    if (savedValue && !matchedSaved) {
+      window._currentPickupDate = '';
+      select.dataset.currentValue = '';
+      const clearData = new URLSearchParams();
+      clearData.append('attributes[Pickup Date]', '');
+      fetch('/cart/update.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: clearData.toString()
+      }).catch(err => {
+        console.error('Failed to clear cart attribute:', err);
+      });
     }
   };
 
