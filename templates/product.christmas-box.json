@@ -52,11 +52,11 @@
         },
         "collapsible_tab_w8M3jQ": {
           "type": "collapsible_tab",
-          "name": "Collapsible row - Pickup-Shipping",
+          "name": "Collapsible row - Pickup",
           "settings": {
-            "heading": "Pickup + Shipping",
+            "heading": "Pickup",
             "icon": "none",
-            "content": "<p><strong>Local pickup:</strong> Choose an available pickup date and time at checkout.</p><p><strong>Shipping:</strong> Orders ship on Tuesdays. Order by Sunday for the upcoming Tuesday shipping day.</p><p>Cookies are individually heat-sealed for shipping and carefully packaged to help maintain freshness in transit.</p>",
+            "content": "<p><strong>Local pickup only:</strong> Christmas boxes are picked up Monday, Dec 21, 3 to 7 PM in Presto. Tuesday, Dec 22 is the backup.</p><p>Order by Friday, Dec 18.</p>",
             "page": ""
           }
         },
