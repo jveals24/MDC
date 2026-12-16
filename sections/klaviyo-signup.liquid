@@ -1,0 +1,245 @@
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'newsletter-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #KlaviyoSignup-{{ section.id }} .klaviyo-signup__message {
+    margin-top: 1.2rem;
+    justify-content: center;
+  }
+{%- endstyle -%}
+
+<div class="newsletter center{% if section.settings.full_width == false %} newsletter--narrow page-width{% endif %}">
+  <div
+    id="KlaviyoSignup-{{ section.id }}"
+    class="newsletter__wrapper color-{{ section.settings.color_scheme }} gradient content-container isolate{% if section.settings.full_width %} content-container--full-width{% endif %} section-{{ section.id }}-padding"
+  >
+    {%- if section.settings.heading != blank -%}
+      <h2 class="inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="newsletter__subheading rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    <form
+      class="newsletter-form klaviyo-signup__form"
+      data-company-id="{{ section.settings.company_id | escape }}"
+      data-list-id="{{ section.settings.list_id | escape }}"
+      novalidate
+    >
+      <div class="newsletter-form__field-wrapper">
+        <div class="field">
+          <input
+            id="KlaviyoSignupEmail-{{ section.id }}"
+            type="email"
+            name="email"
+            class="field__input"
+            aria-required="true"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="email"
+            placeholder="{{ 'newsletter.label' | t }}"
+            required
+          >
+          <label class="field__label" for="KlaviyoSignupEmail-{{ section.id }}">
+            {{ 'newsletter.label' | t }}
+          </label>
+          <button
+            type="submit"
+            class="newsletter-form__button field__button"
+            aria-label="{{ 'newsletter.button_label' | t }}"
+          >
+            {{ 'icon-arrow.svg' | inline_asset_content }}
+          </button>
+        </div>
+      </div>
+      <p class="newsletter-form__message form__message klaviyo-signup__message" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('KlaviyoSignup-{{ section.id }}');
+    if (!root) return;
+    var form = root.querySelector('.klaviyo-signup__form');
+    var input = form.querySelector('input[type="email"]');
+    var button = form.querySelector('button[type="submit"]');
+    var message = form.querySelector('.klaviyo-signup__message');
+    var successText = {{ section.settings.success_message | json }};
+    var errorText = {{ section.settings.error_message | json }};
+    var invalidText = 'Please enter a valid email address.';
+
+    function show(text, isError) {
+      message.textContent = text;
+      message.hidden = false;
+      message.classList.toggle('newsletter-form__message--success', !isError);
+      input.setAttribute('aria-invalid', isError ? 'true' : 'false');
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = input.value.trim();
+      if (!email || !input.checkValidity()) {
+        show(invalidText, true);
+        input.focus();
+        return;
+      }
+
+      button.disabled = true;
+      fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + encodeURIComponent(form.dataset.companyId), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', revision: '2024-10-15' },
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: {
+              custom_source: {{ section.settings.source | json }},
+              profile: {
+                data: {
+                  type: 'profile',
+                  attributes: {
+                    email: email,
+                    subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+                  }
+                }
+              }
+            },
+            relationships: { list: { data: { type: 'list', id: form.dataset.listId } } }
+          }
+        })
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Klaviyo ' + response.status);
+          form.reset();
+          show(successText, false);
+        })
+        .catch(function () {
+          show(errorText, true);
+        })
+        .finally(function () {
+          button.disabled = false;
+        });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Klaviyo email signup",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 10% off your next box"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Join our email list for new flavors, seasonal boxes and subscriber-only treats.</p>"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for signing up! Check your inbox for your discount."
+    },
+    {
+      "type": "text",
+      "id": "error_message",
+      "label": "Error message",
+      "default": "Something went wrong. Please try again."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Klaviyo"
+    },
+    {
+      "type": "text",
+      "id": "company_id",
+      "label": "Klaviyo public API key (site ID)",
+      "default": "QU8mCK"
+    },
+    {
+      "type": "text",
+      "id": "list_id",
+      "label": "Klaviyo list ID",
+      "info": "Y3NTwa is \"Email List\", the same list the popup subscribes to.",
+      "default": "Y3NTwa"
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "Signup source",
+      "default": "Footer Signup Form"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Klaviyo email signup"
+    }
+  ]
+}
+{% endschema %}
