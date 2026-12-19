@@ -17,9 +17,9 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Christmas cookie boxes: order by Fri, Dec 18 for pickup Mon, Dec 21",
-            "link": "shopify://products/christmas-cookie-box",
-            "hide_after": "2026-12-19 00:00 -0500"
+            "text": "The oven's off for 2026. Enjoy the holidays, and grab a gift card for cravings that can't wait.",
+            "link": "shopify://products/mrs-davids-gift-card",
+            "hide_after": "2027-01-01 00:00 -0500"
           }
         }
       },
@@ -34,8 +34,7 @@
         "show_social": false,
         "enable_country_selector": false,
         "enable_language_selector": false
-      },
-      "disabled": true
+      }
     },
     "header": {
       "type": "header",
