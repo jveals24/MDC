@@ -56,7 +56,7 @@
           "settings": {
             "heading": "Pickup + Shipping",
             "icon": "none",
-            "content": "<p><strong>Local pickup:</strong> Pick up in the South Hills, Thursday through Saturday, 4 to 6 PM. Choose your day at checkout, at least a day ahead.</p><p><strong>Shipping:</strong> We ship anywhere in the continental US. Orders ship on Tuesdays. Order by Sunday for the upcoming Tuesday shipping day. Most boxes arrive within a few days, depending on the carrier.</p><p>Cookies are individually heat-sealed for shipping and carefully packaged to help maintain freshness in transit.</p>",
+            "content": "<p><strong>Local pickup:</strong> Pick up in the South Hills, Thursday through Saturday, 4 to 6 PM. Choose your day at checkout, at least a day ahead. <a href=\"/pages/local-pickup\">How pickup works</a></p><p><strong>Shipping:</strong> We ship anywhere in the continental US. Orders ship on Tuesdays. Order by Sunday for the upcoming Tuesday shipping day. Most boxes arrive within a few days, depending on the carrier.</p><p>Cookies are individually heat-sealed for shipping and carefully packaged to help maintain freshness in transit.</p>",
             "page": ""
           }
         },
